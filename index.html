@@ -1,18 +1,398 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MURATOĞULLARI Aile Derneği</title>
-  <meta name="description" content="MURATOĞULLARI Aile Derneği resmi web sitesi: soy ağacı, haberler, bağış bilgileri ve iletişim.">
-  <link rel="icon" href="./src/assets/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./src/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muratoğulları Aile Derneği | Tatvan - Bitlis</title>
+  <meta name="description" content="Bitlis Tatvan Muratoğulları Sosyal Yardımlaşma ve Dayanışma Derneği resmi web sitesi." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",
+        "firebase/analytics": "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js",
+        "firebase/firestore": "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",
+        "firebase/auth": "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js",
+        "firebase/storage": "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="./src/main.js"></script>
+<body data-page="anasayfa">
+
+  <!-- HEADER & NAVİGASYON -->
+  <header class="site-header" id="site-header"></header>
+
+  <!-- ANA SAYFA GÖRÜNÜMÜ -->
+  <main id="public-site-view">
+
+    <!-- 1. SADE VE DOĞAL HERO SLIDER -->
+    <section class="hero-section" id="anasayfa">
+      <div class="hero-slides" id="hero-slides"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content-wrapper">
+        <div class="hero-natural-box">
+          <h1 class="hero-title">
+            Köklerimiz Bir, Gönlümüz Bir Arada.
+          </h1>
+          <div class="hero-kurdish-headline">
+            “Koka me yek e, dilê me li cem hev e.”
+          </div>
+          <p class="hero-quote">
+            Muratoğulları ailesinin buluşma noktası. Büyüklerimizin mirasını korumak, sevincimizi ve taziyemizi paylaşmak, gençlerimize omuz vermek için bir aradayız.
+            <span class="kurdish-sub" style="margin-top:0.5rem;">
+              Em bi hev re bihêz in; di şîn û şahiyê de mil bi mil in.
+            </span>
+          </p>
+
+          <div class="hero-slider-controls">
+            <div id="hero-dots" style="display:flex; gap:0.5rem;"></div>
+            <span class="slide-caption-badge" id="hero-slide-caption">
+              Tatvan, Bitlis — Van Gölü Kıyısında Memleketimiz
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BİZ KİMİZ? -->
+    <section class="section" id="biz-kimiz">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle-line">Biz Kimiz? • Em Kî Ne?</span>
+          <h2 class="section-title">Akrabalık Hukuku ve Dayanışma Çatımız</h2>
+          <span class="kurdish-sub">Derî û dilê me ji hemû xizm û dostên me re vekirî ye.</span>
+          <p class="section-desc">
+            Resmi adıyla Muratoğulları Sosyal Yardımlaşma ve Dayanışma Derneği; aile büyüklerimizin bize bıraktığı birlik ruhunu yaşatmak için kurulmuştur.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story-card">
+            <h3 style="font-size:1.35rem; color:var(--van-blue); margin-bottom:0.35rem;">
+              Birliğimiz En Büyük Mirasımızdır
+            </h3>
+            <span class="kurdish-sub" style="margin-bottom:1rem;">Yekîtiya me mîrasa me ya herî mezin e.</span>
+
+            <p>
+              Tatvan merkezli derneğimiz, yıllar içinde farklı şehirlere yerleşen aile bireylerimizin bağlarını koparmaması, genç kuşakların birbirini tanıması ve büyüklerimizin hatırasının yaşatılması amacıyla faaliyet göstermektedir.
+            </p>
+            <p>
+              Bayram sabahlarında aynı avluda buluşmak, düğünümüzde sevinci büyütmek, taziyemizde acıyı bölüşmek ve üniversite okuyan gençlerimizin eğitim hayatına destek olmak temel gayemizdir.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-item">
+                <h4 style="font-size:0.95rem; margin-bottom:0.2rem;">Eğitim ve Öğrenci Bursu</h4>
+                <p style="font-size:0.84rem; margin:0; color:var(--text-muted);">Üniversite okuyan gençlerimizin eğitim yolculuğuna destek oluyoruz.</p>
+              </div>
+              <div class="pillar-item">
+                <h4 style="font-size:0.95rem; margin-bottom:0.2rem;">Taziye ve Dar Gün Dayanışması</h4>
+                <p style="font-size:0.84rem; margin:0; color:var(--text-muted);">Hastalıkta ve taziyede ilk andan itibaren ailece yan yanayız.</p>
+              </div>
+              <div class="pillar-item">
+                <h4 style="font-size:0.95rem; margin-bottom:0.2rem;">Bayramlaşma ve Buluşmalar</h4>
+                <p style="font-size:0.84rem; margin:0; color:var(--text-muted);">Büyüklerimizin hayır duasını aldığımız geleneksel buluşmalarımızı sürdürüyoruz.</p>
+              </div>
+              <div class="pillar-item">
+                <h4 style="font-size:0.95rem; margin-bottom:0.2rem;">Aile Hafızası</h4>
+                <p style="font-size:0.84rem; margin:0; color:var(--text-muted);">Kuşaktan kuşağa aile kollarımızı ve geçmişimizi kayıt altına alıyoruz.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual-stack">
+            <div class="about-img-card wide">
+              <img src="assets/images/bayramlasma.jpg" alt="Aile Bayramlaşması" />
+              <div class="about-img-caption">Bayramlaşma ve Aile Buluşmamız — Cejna Malbata Me</div>
+            </div>
+            <div class="about-img-card">
+              <img src="assets/images/tatvan-gercek.jpg" alt="Tatvan ve Van Gölü" />
+              <div class="about-img-caption">Memleketimiz Tatvan</div>
+            </div>
+            <div class="about-img-card">
+              <img src="assets/images/eski-hatiralar.jpg" alt="Aile Büyüklerimiz" />
+              <div class="about-img-caption">Aile Büyüklerimiz — Mezinên Malbata Me</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DUYURULAR & HABERLER BÖLÜMÜ -->
+    <section class="section section-warm" id="duyurular">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle-line">Duyurular ve Haberler • Agahî û Nûçe</span>
+          <h2 class="section-title">Ailemizden Gelişmeler</h2>
+          <span class="kurdish-sub">Di şîn û şahiyê de em her tim bi hev re ne.</span>
+          <p class="section-desc">
+            Düğün ve nişan davetlerimiz, taziye ve mevlit duyurularımız, öğrenci bursu takvimimiz ve dernek çalışmalarımız.
+          </p>
+        </div>
+
+        <div class="filter-tabs" id="news-filter-tabs">
+          <button class="filter-btn active" data-filter="tumu">Tümü</button>
+          <button class="filter-btn" data-filter="duyuru">Duyurular</button>
+          <button class="filter-btn" data-filter="haber">Haberler</button>
+          <button class="filter-btn" data-filter="burs">Burs ve Eğitim</button>
+          <button class="filter-btn" data-filter="düğün">Düğün ve Nişan</button>
+          <button class="filter-btn" data-filter="taziye">Taziye ve Mevlit</button>
+          <button class="filter-btn" data-filter="kan">Kan Arayışı</button>
+        </div>
+
+        <div class="news-grid" id="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. BAĞIŞ YAP & AİDAT (TEK IBAN) BÖLÜMÜ -->
+    <section class="section" id="bagis">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle-line">Bağış ve Dayanışma • Piştgirî û Alîkarî</span>
+          <h2 class="section-title">Derneğimize Bağış ve Aidat Desteği</h2>
+          <span class="kurdish-sub">Alîkariya we hêza yekîtiya malbata me ye.</span>
+          <p class="section-desc">
+            Üniversite öğrencilerimizin burs fonuna, ihtiyaç sahibi ailelerimize ve dernek faaliyetlerimize katkıda bulunmak için resmi banka hesabımızı kullanabilirsiniz.
+          </p>
+        </div>
+
+        <div class="donation-box">
+          <div>
+            <h3 style="font-size:1.32rem; color:var(--van-blue); margin-bottom:0.5rem;">
+              Hayır ve Dayanışma Eli
+            </h3>
+            <p style="font-size:0.96rem; color:var(--text-body); margin-bottom:1rem;">
+              Derneğimize yapılan her katkı, tüzüğümüzün 2. ve 12. maddeleri uyarınca kayıt altına alınmakta olup doğrudan öğrenci bursları, taziye dayanışması ve aile yardımlaşma sandığımız için değerlendirilmektedir.
+            </p>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              Gönderim yaparken açıklama kısmına <strong>Ad-Soyad</strong> ile birlikte <strong>“Bağış”</strong>, <strong>“Burs Desteği”</strong> veya <strong>“Üye Aidatı”</strong> yazmanızı rica ederiz.
+            </p>
+          </div>
+
+          <div class="iban-card">
+            <div class="iban-row" style="padding-top:0;">
+              <span class="iban-label">Hesap Sahibi (Alıcı Adı)</span>
+              <span class="iban-value" data-donation-holder>Muratoğulları Sosyal Yardımlaşma ve Dayanışma Derneği</span>
+            </div>
+            <div class="iban-row">
+              <span class="iban-label">Banka / Şube</span>
+              <span class="iban-value" data-donation-bank style="font-size:0.98rem;">T.C. Ziraat Bankası — Tatvan Şubesi</span>
+            </div>
+            <div class="iban-row" style="padding-bottom:0;">
+              <span class="iban-label">Resmi IBAN Numaramız</span>
+              <div class="iban-number-box">
+                <span class="iban-code" data-donation-iban>TR00 0001 0000 0000 0000 0000 00</span>
+                <button type="button" class="btn-sm" data-copy-iban="true" style="background:var(--van-blue); color:#fff; border:none; padding:0.45rem 0.9rem;">
+                  IBAN'ı Kopyala
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. İLETİŞİM & MESAJ GÖNDER MODÜLÜ -->
+    <section class="section section-warm" id="iletisim">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle-line">İletişim • Têkilî</span>
+          <h2 class="section-title">Dernek Yönetimine Ulaşın</h2>
+          <span class="kurdish-sub">Bi xêr hatin, ser seran û ser çavan hatin.</span>
+          <p class="section-desc">
+            Önerilerinizi, soy ağacı bilgi güncellemelerinizi, öğrenci bursu sorularınızı veya duyuru taleplerinizi bize iletebilirsiniz.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Muratoğulları Aile Derneği</h3>
+            <span class="kurdish-sub" style="color:#F3D19C; margin-bottom:1rem;">Komeleya Malbata Muratoğulları</span>
+
+            <p style="font-size:0.93rem; opacity:0.9; line-height:1.65;">
+              Tatvan’a yolu düşen her akrabamızı ve dostumuzu dernek merkezimizde çayımızı içmeye bekliyoruz. Kapımız da gönlümüz de her zaman açıktır.
+            </p>
+
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <strong style="display:block; font-size:0.94rem;">Dernek Merkezi</strong>
+                <span style="font-size:0.86rem; opacity:0.88;">Cumhuriyet Cad. Merkez / Tatvan - Bitlis</span>
+              </div>
+              <div class="contact-info-item">
+                <strong style="display:block; font-size:0.94rem;">Telefon ve İrtibat</strong>
+                <span style="font-size:0.86rem; opacity:0.88;">+90 (434) 827 00 13 • +90 (532) 000 13 13</span>
+              </div>
+              <div class="contact-info-item">
+                <strong style="display:block; font-size:0.94rem;">E-Posta Adresi</strong>
+                <span style="font-size:0.86rem; opacity:0.88;">iletisim@muratogullari.org.tr</span>
+              </div>
+              <div class="contact-info-item">
+                <strong style="display:block; font-size:0.94rem;">Kurucu Yönetim Kurulu</strong>
+                <span style="font-size:0.84rem; opacity:0.88;">
+                  İsa Arslan (Bşk.), Şükrüllah Arslan (Bşk. Yrd.), Erdal Arslan (Sekreter), Yusuf Arslan (Sayman), Erkan Arslan, Mehmet Şirin Arslan, Orhan Arslan
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3 style="font-size:1.3rem; color:var(--van-blue); margin-bottom:0.35rem;">Mesaj Gönderin</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.35rem;">
+              Bilgi güncellemesi, duyuru veya önerilerinizi aşağıdaki formdan iletebilirsiniz.
+            </p>
+
+            <form id="contact-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="c-name">Adınız ve Soyadınız *</label>
+                  <input type="text" id="c-name" name="fullName" class="form-input" placeholder="Adınız Soyadınız" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-phone">Telefon Numaranız *</label>
+                  <input type="tel" id="c-phone" name="phone" class="form-input" placeholder="05XX XXX XX XX" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-branch">Aile Kolu *</label>
+                  <select id="c-branch" name="branch" class="form-select" required>
+                    <option value="">Aile kolunuzu seçiniz...</option>
+                    <option value="Hacı Mahmut Kolu">Hacı Mahmut Kolu</option>
+                    <option value="Hacı İbrahim Kolu">Hacı İbrahim Kolu</option>
+                    <option value="Molla Selim Kolu">Molla Selim Kolu</option>
+                    <option value="Diğer / Dostumuz">Diğer Akraba / Dostumuz</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-subject">Konu *</label>
+                  <select id="c-subject" name="subject" class="form-select" required>
+                    <option value="Soy Ağacı Bilgi Güncellemesi">Soy Ağacı Bilgi Ekleme / Güncelleme</option>
+                    <option value="Öğrenci Bursu Başvurusu">Öğrenci Bursu Hakkında</option>
+                    <option value="Düğün / Taziye / Kan Duyurusu">Duyuru Yayınlama Talebi</option>
+                    <option value="Üyelik Başvurusu">Dernek Üyeliği</option>
+                    <option value="Genel Görüş ve Öneri">Genel Görüş ve Öneri</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="c-msg">Mesajınız *</label>
+                  <textarea
+                    id="c-msg"
+                    name="message"
+                    rows="4"
+                    class="form-textarea"
+                    placeholder="Mesajınızı buraya yazabilirsiniz..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-blue" style="width:100%;">
+                Mesajı Gönder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- YÖNETİM PANELİ (/admin) -->
+  <section class="admin-panel-view" id="admin-panel-view" aria-label="Yönetici Paneli">
+    <div class="admin-header-bar">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.85rem;">
+          <img src="logo.svg" alt="Logo" style="width:42px; height:42px; background:#fff; padding:3px; border-radius:6px;" />
+          <div>
+            <h2 style="color:#fff; font-size:1.12rem; margin:0;">Muratoğulları Derneği • Yönetim Paneli</h2>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.65rem;">
+          <button class="btn btn-secondary" id="btn-exit-admin" style="padding:0.45rem 0.95rem; font-size:0.85rem;">
+            Siteye Dön
+          </button>
+          <button class="btn btn-primary" id="btn-logout-admin" style="padding:0.45rem 0.95rem; font-size:0.85rem; background:var(--danger);">
+            Çıkış Yap
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container admin-layout">
+      <aside class="admin-nav-card">
+        <button class="admin-tab-btn active" data-admin-tab="haberler">Haber ve Duyuru Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="bagis">Bağış ve IBAN Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="soyağacı">Soy Ağacı Kişi Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="galeri">Fotoğraf Galerisi Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="tuzuk">Dernek Tüzüğü Güncelle</button>
+        <button class="admin-tab-btn" data-admin-tab="mesajlar">Gelen İletişim Mesajları</button>
+      </aside>
+
+      <div class="admin-workspace-card" id="admin-workspace-content"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- DETAY MODALI -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close" data-close-modal="true" aria-label="Kapat">✕</button>
+      <h3 id="detail-modal-title" style="font-size:1.3rem; color:var(--van-blue); margin-bottom:1rem; padding-right:2rem;"></h3>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- YÖNETİCİ GİRİŞ MODALI -->
+  <div class="modal-backdrop" id="admin-login-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <button class="modal-close" data-close-modal="true" aria-label="Kapat">✕</button>
+      <div style="text-align:center; margin-bottom:1.4rem;">
+        <img src="logo.svg" alt="Muratoğulları Logo" style="width:68px; height:68px; margin:0 auto 0.7rem;" />
+        <h3 style="font-size:1.3rem; color:var(--van-blue);">Yönetici Girişi</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted);">
+          Dernek yönetim kurulu hesabınızla giriş yapın.
+        </p>
+      </div>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-email">E-Posta Adresi</label>
+          <input
+            type="email"
+            id="admin-email"
+            name="email"
+            class="form-input"
+            value="yonetim@muratogullari.org.tr"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Şifre</label>
+          <input
+            type="password"
+            id="admin-password"
+            name="password"
+            class="form-input"
+            value="Tatvan13"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-blue" style="width:100%; margin-top:0.5rem;">
+          Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

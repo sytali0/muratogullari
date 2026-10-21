@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fotoğraf Galerisi | Muratoğulları Aile Derneği</title>
+  <meta name="description" content="Muratoğulları Aile Derneği fotoğraf galerisi, Tatvan manzaraları, bayramlaşma buluşmaları ve aile büyüklerimiz." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js",
+        "firebase/analytics": "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js",
+        "firebase/firestore": "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",
+        "firebase/auth": "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js",
+        "firebase/storage": "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="galeri">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main id="public-site-view">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Fotoğraf Galerisi</h1>
+        <span class="kurdish-sub" style="color:#F3D19C; margin-bottom:0.5rem;">Wêneyên Welat û Bîranînên Malbata Me</span>
+        <p>
+          Memleketimiz Tatvan’dan manzaralar, bayramlaşma buluşmalarımız, yaylalarımız ve aile büyüklerimizin hatıraları. Tam ekran görmek için fotoğraflara tıklayın.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-tabs" id="gallery-filter-tabs">
+          <button class="filter-btn active" data-gallery-filter="tumu">Tüm Fotoğraflar</button>
+          <button class="filter-btn" data-gallery-filter="tatvan">Tatvan Manzaraları</button>
+          <button class="filter-btn" data-gallery-filter="hatiralar">Aile Buluşmaları ve Büyüklerimiz</button>
+          <button class="filter-btn" data-gallery-filter="yayla">Köyümüz ve Yaylalarımız</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- YÖNETİM PANELİ (/admin) -->
+  <section class="admin-panel-view" id="admin-panel-view" aria-label="Yönetici Paneli">
+    <div class="admin-header-bar">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.85rem;">
+          <img src="logo.svg" alt="Logo" style="width:42px; height:42px; background:#fff; padding:3px; border-radius:6px;" />
+          <h2 style="color:#fff; font-size:1.12rem; margin:0;">Muratoğulları Derneği • Yönetim Paneli</h2>
+        </div>
+        <div style="display:flex; gap:0.65rem;">
+          <button class="btn btn-secondary" id="btn-exit-admin" style="padding:0.45rem 0.95rem; font-size:0.85rem;">Siteye Dön</button>
+          <button class="btn btn-primary" id="btn-logout-admin" style="padding:0.45rem 0.95rem; font-size:0.85rem; background:var(--danger);">Çıkış Yap</button>
+        </div>
+      </div>
+    </div>
+    <div class="container admin-layout">
+      <aside class="admin-nav-card">
+        <button class="admin-tab-btn active" data-admin-tab="haberler">Haber ve Duyuru Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="bagis">Bağış ve IBAN Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="soyağacı">Soy Ağacı Kişi Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="galeri">Fotoğraf Galerisi Yönetimi</button>
+        <button class="admin-tab-btn" data-admin-tab="tuzuk">Dernek Tüzüğü Güncelle</button>
+        <button class="admin-tab-btn" data-admin-tab="mesajlar">Gelen İletişim Mesajları</button>
+      </aside>
+      <div class="admin-workspace-card" id="admin-workspace-content"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close" data-close-modal="true" aria-label="Kapat">✕</button>
+      <h3 id="detail-modal-title" style="font-size:1.3rem; color:var(--van-blue); margin-bottom:1rem; padding-right:2rem;"></h3>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="admin-login-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <button class="modal-close" data-close-modal="true" aria-label="Kapat">✕</button>
+      <div style="text-align:center; margin-bottom:1.4rem;">
+        <img src="logo.svg" alt="Muratoğulları Logo" style="width:68px; height:68px; margin:0 auto 0.7rem;" />
+        <h3 style="font-size:1.3rem; color:var(--van-blue);">Yönetici Girişi</h3>
+      </div>
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-email">E-Posta Adresi</label>
+          <input type="email" id="admin-email" name="email" class="form-input" value="yonetim@muratogullari.org.tr" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Şifre</label>
+          <input type="password" id="admin-password" name="password" class="form-input" value="Tatvan13" required />
+        </div>
+        <button type="submit" class="btn btn-blue" style="width:100%; margin-top:0.5rem;">Giriş Yap</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

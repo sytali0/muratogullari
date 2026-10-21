@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mountainBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4488" />
+      <stop offset="100%" stop-color="#143269" />
+    </linearGradient>
+    <linearGradient id="accentGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C88A36" />
+      <stop offset="100%" stop-color="#A86D1E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Roof / Mountain Peak Chevron -->
+  <path d="M180 32 L55 178 L98 178 L180 82 L262 178 L305 178 Z" fill="url(#mountainBlue)" />
+
+  <!-- Stylized Family Tree & Embraced Silhouette inside the Peak -->
+  <!-- Outer Protective Swirl (Van Lake wave + Mountain Crest) -->
+  <path d="M150 135 C165 92, 222 96, 232 146 C237 168, 226 184, 214 192 C222 172, 216 144, 195 132 C175 120, 158 128, 150 135 Z" fill="url(#mountainBlue)" />
+
+  <!-- Foliage / Tree Branches Representing Generations -->
+  <path d="M142 162 C154 134, 184 126, 196 148 C184 148, 174 152, 166 160 C178 156, 188 158, 194 168 C176 164, 158 168, 146 184 C150 172, 156 164, 164 158 C154 158, 146 160, 142 162 Z" fill="url(#mountainBlue)" />
+
+  <!-- Secondary Root / Branch Right -->
+  <path d="M192 172 C204 162, 220 168, 225 186 L232 186 L228 206 L146 206 C146 192, 164 184, 185 186 C198 187, 208 192, 212 196 C214 185, 204 176, 192 172 Z" fill="url(#mountainBlue)" />
+
+  <!-- Main Title: MURATOĞULLARI -->
+  <text x="180" y="242" text-anchor="middle" font-family="'Outfit', 'Poppins', 'Segoe UI', sans-serif" font-weight="800" font-size="38" fill="#1B3F7B" letter-spacing="1.5">MURATOĞULLARI</text>
+
+  <!-- Subtitle: AİLE DERNEĞİ -->
+  <text x="180" y="274" text-anchor="middle" font-family="'Outfit', 'Poppins', 'Segoe UI', sans-serif" font-weight="700" font-size="16" fill="#2C3E50" letter-spacing="6.5">AİLE DERNEĞİ</text>
+
+  <!-- Subtle Anatolian Decorative Line -->
+  <path d="M125 288 L235 288" stroke="url(#accentGold)" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+  <circle cx="180" cy="288" r="4" fill="#C88A36" />
+</svg>

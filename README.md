@@ -1,31 +1,34 @@
-# MURATOĞULLARI Aile Derneği
+# Muratoğulları Aile Derneği Web Platformu
+**Bitlis Tatvan • Anadere Köyü — Muratoğulları Sosyal Yardımlaşma ve Dayanışma Derneği**
 
-Modern, responsive aile derneği web sitesi.
+> *"Köklerimiz Anadere'de, Gönlümüz Bir Arada. Muratoğulları ailesinin dijital buluşma noktası."*
 
-## İçerik
+---
 
-- Ana sayfa ve otantik slider
-- Hakkımızda, Biz Kimiz, Haberler, Bağış ve İletişim sayfaları
-- Hiyerarşik soy ağacı
-- Firebase Authentication ile admin girişi
-- Firebase Storage destekli görsel yükleme
+## 🌿 Proje Özeti ve Mimari
+Bu proje, Bitlis Tatvan'a bağlı **Anadere Köyü** kökenli **Muratoğulları Sosyal Yardımlaşma ve Dayanışma Derneği** için; köy odası samimiyetini koruyan, Tatvan ve Van Gölü coğrafyasının renklerinden ilham alan, mobil uyumlu ve **Firebase v10+ (Modular SDK)** entegrasyonlu bir web uygulaması olarak geliştirilmiştir.
 
-## Yerelde Çalıştırma
+### 📂 Klasör Yapısı
+- `index.html`: Ana uygulama, 7 ana modül (Hero Slider, Biz Kimiz, Dernek Tüzüğü, Haberler & Duyurular, Fotoğraf Galerisi, İnteraktif Soy Ağacı, İletişim) ve `/admin` Yönetim Paneli arayüzü.
+- `logo.svg` & `assets/images/logo.svg`: Dernek logosunun net, ölçeklenebilir vektörel (SVG) versiyonu.
+- `assets/docs/muratogullari-dernek-tuzugu.doc`: Ekte sunulan resmi dernek tüzüğü belgesi.
+- `css/styles.css`: Tatvan & Anadere renk paleti (Van Gölü mavisi `#1B3F7B`, Anadere yayla yeşili `#2D5A3C`, toprak/kehribar `#B86B28`, sıcak krem `#FAF6F0`) ve yazdırma (`@media print`) kuralları.
+- `js/firebase-config.js`: Paylaşılan `muratogullari-f18f5` Firebase v10+ Modular SDK (`auth`, `db`, `storage`, `analytics`) yapılandırması.
+- `js/tuzuk-data.js`: 11 sayfalık resmi dernek tüzüğünün **22 asıl maddesi + Geçici Madde 1 (Kurucu Yönetim Kurulu: İsa Arslan, Şükrüllah Arslan, Erdal Arslan, Yusuf Arslan, Erkan Arslan, Mehmet Şirin Arslan, Orhan Arslan)** tam metni ve başlangıç verileri.
+- `js/app.js`: Tüm modüllerin interaktif işleyişi, arama/filtreleme, Lightbox, Soy Ağacı ve `/admin` yönetim paneli işlemleri.
 
-Klasörü basit bir statik sunucuyla açabilirsiniz:
+---
 
-```bash
-python -m http.server 5173
+## 🚀 Çalıştırma ve Önizleme
+Projeyi yerel bir HTTP sunucusu üzerinden veya doğrudan tarayıcıda çalıştırabilirsiniz:
+
+```powershell
+# PowerShell üzerinden basit yerel sunucu veya doğrudan açılış:
+Start-Process "C:\Users\seyit\.gemini\antigravity\scratch\muratogullari-dernegi\index.html"
 ```
 
-Sonra tarayıcıdan `http://127.0.0.1:5173` adresine gidin.
-
-## Firebase kurulumu
-
-Yönetim panelindeki içerik değişiklikleri Firestore'da `content/current` belgesine kaydedilir; görseller Firebase Storage'a yüklenir. Firebase Console'da **Cloud Firestore** hizmetini etkinleştirin ve proje kökünde bulunan `firestore.rules` ile `storage.rules` dosyalarını yayınlayın:
-
-```bash
-firebase deploy --only firestore:rules,storage
-```
-
-Bu kurallar herkese okuma, yalnızca oturum açmış kullanıcılara yazma izni verir. Canlıya almadan önce erişimi yalnızca dernek yöneticilerinin hesaplarıyla sınırlandırmanız önerilir.
+### 🔒 Yönetici Paneli (`/admin`) Giriş Bilgileri
+Sağ üstteki **Yönetici Girişi** butonuna tıklayarak veya `#/admin` rotasına giderek giriş yapabilirsiniz:
+- **E-Posta:** `yonetim@muratogullari.org.tr`
+- **Şifre:** `Anadere13`
+*(Ayrıca Firebase Authentication konsolunda tanımladığınız tüm yetkili e-posta/şifre hesaplarıyla doğrudan giriş yapar.)*
